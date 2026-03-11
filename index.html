@@ -1,247 +1,332 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Happy Birthday Didi 🎂</title>
+<title>Birthday Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 
 <style>
 
+*{margin:0;padding:0;box-sizing:border-box}
+
 body{
-margin:0;
-font-family:Arial;
-background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+font-family:'Poppins',sans-serif;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#cdb4ff,#ffc8dd);
+display:flex;
+justify-content:center;
+align-items:center;
 text-align:center;
-color:#333;
 }
 
-section{
-display:none;
-padding:40px;
+.container{z-index:5;max-width:700px;padding:20px}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:3rem;
+margin-bottom:10px;
 }
 
-.active{
-display:block;
+.subtitle{font-style:italic;margin-bottom:20px}
+
+.buttons{
+display:flex;
+gap:40px;
+justify-content:center;
+margin-top:30px;
+flex-wrap:wrap;
 }
 
-button{
-padding:12px 25px;
-font-size:18px;
+.btn{
+padding:14px 28px;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
 border:none;
-border-radius:10px;
-background:#ff4081;
+}
+
+.surprise-btn{
+background:linear-gradient(45deg,#ff6ec7,#8e5cff);
 color:white;
+font-weight:600;
+}
+
+.later-btn{
+background:white;
+border:2px solid #8e5cff;
+color:#8e5cff;
+}
+
+/* Celebration screen */
+
+.celebration{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:none;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:radial-gradient(circle,#fff0f6,#d8c6ff);
+overflow:hidden;
+}
+
+/* Big text */
+
+.big{
+font-size:4rem;
+font-weight:700;
+animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.1)}
+}
+
+/* Slideshow */
+
+.slideshow{
+width:260px;
+height:260px;
+margin:20px;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.slideshow img{
+width:100%;
+height:100%;
+object-fit:cover;
+position:absolute;
+opacity:0;
+transition:opacity 1s;
+}
+
+.slideshow img.active{opacity:1}
+
+/* 3D Cake */
+
+.cake3d{
+margin-top:20px;
+font-size:70px;
+animation:spin 6s linear infinite;
+}
+
+@keyframes spin{
+from{transform:rotateY(0)}
+to{transform:rotateY(360deg)}
+}
+
+.candles{
+font-size:30px;
+animation:glow 1s infinite alternate;
+}
+
+@keyframes glow{
+from{opacity:.6}
+to{opacity:1}
+}
+
+/* Gift box */
+
+.gift{
+font-size:60px;
 cursor:pointer;
 margin-top:20px;
+transition:transform .5s;
 }
 
-.card{
+.gift.open{
+transform:rotateX(180deg) scale(1.3);
+}
+
+/* Fireworks */
+
+.firework{
+position:fixed;
+width:6px;
+height:6px;
 background:white;
-padding:20px;
-border-radius:12px;
-margin:10px;
-display:inline-block;
-width:200px;
-cursor:pointer;
+border-radius:50%;
+animation:explode 1.5s forwards;
 }
 
-.game{
-font-size:30px;
+@keyframes explode{
+to{
+transform:translate(var(--x),var(--y));
+opacity:0;
+}
+}
+
+/* Hidden music */
+
+.music{
+position:absolute;
+width:0;
+height:0;
+border:0;
 }
 
 </style>
-
 </head>
 
 <body>
 
-<!-- INTRO -->
+<div class="container" id="main">
 
-<section class="active" id="intro">
+<h1>Happy Birthday, [NAME]!</h1>
 
-<h2>Hey, Deep made something special for you... 💖</h2>
-
-<h1>Happy Birthday Didi! 🎂</h1>
-
-<p>A little celebration of the day you came into this world.</p>
-
-<button onclick="next('gift')">Open Your Gift 🎁</button>
-
-</section>
-
-
-<!-- BIRTHDAY NOTE -->
-
-<section id="gift">
-
-<h2>A Birthday Wish For You 🎂</h2>
+<div class="subtitle">
+Miles apart, but always close to my heart.
+</div>
 
 <p>
-
-Heyy didi ji ❤️<br><br>
-
-My dear loving sister,<br><br>
-
-Every day with you feels like a gift.  
-You've shown me the true meaning of love, and I feel lucky to have you in my life.<br><br>
-
-Your smile, your kindness, and the way you care for others makes the world brighter.<br><br>
-
-On your special day I just want to remind you how important you are to me.<br><br>
-
-Happy Birthday my dear sister 🎂💖
-
-<br><br>
-
-Always yours,<br>
-Deep 🤍
-
+Some people come into your life and feel like family from day one. I'm lucky to have you.
 </p>
 
-<button onclick="next('songs')">Next ✨</button>
-
-</section>
-
-
-<!-- SONGS -->
-
-<section id="songs">
-
-<h2>Songs That Feel Like Celebration 🎶</h2>
-
-<p>Pick one & enjoy</p>
-
-<button onclick="playSong()">Play Music 🎵</button>
-
-<button onclick="next('game')">Next ✨</button>
-
-<audio id="music" loop>
-<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
-</audio>
-
-</section>
-
-
-<!-- MEMORY GAME -->
-
-<section id="game">
-
-<h2>Birthday Memory Match 🎂</h2>
-
-<p>Tap the emojis</p>
-
-<div class="game" id="gameBoard"></div>
-
-<p id="moves">Moves: 0</p>
-
-<button onclick="next('qualities')">Next ✨</button>
-
-</section>
-
-
-<!-- QUALITIES -->
-
-<section id="qualities">
-
-<h2>Why You Matter 💜</h2>
-
-<div class="card">💜 Genuine Heart</div>
-<div class="card">🌸 Calm Presence</div>
-<div class="card">🤍 Kind Nature</div>
-<div class="card">✨ You Listen</div>
-<div class="card">🌙 Soft Strength</div>
-<div class="card">💫 Just You</div>
-
-<br>
-
-<button onclick="next('final')">Next ✨</button>
-
-</section>
-
-
-<!-- FINAL -->
-
-<section id="final">
-
-<h2>One Last Birthday Thought</h2>
-
-<p>
-
-Hey Didi,
-
-This wasn't about perfection, just honesty.
-
-I wanted you to feel celebrated today.
-
-Whatever comes next, I'm glad you exist in my world.
-
-Happy Birthday! 🤍
-
-<br><br>
-
-— Deep
-
+<p style="margin-top:10px">
+No matter the distance, today we celebrate YOU.
 </p>
 
-<h3>🎂 Sent With Love</h3>
+<div class="buttons">
 
-<button onclick="location.reload()">See Again ✨</button>
+<button class="btn surprise-btn" id="surpriseBtn">
+Open Your Birthday Surprise
+</button>
 
-</section>
+<button class="btn later-btn" id="laterBtn">
+Maybe Later
+</button>
 
+</div>
 
+</div>
+
+<!-- Celebration -->
+
+<div class="celebration" id="celebration">
+
+<div class="big">HAPPY BIRTHDAY!!!</div>
+
+<div class="slideshow" id="slideshow">
+
+<img src="https://picsum.photos/400?1" class="active">
+<img src="https://picsum.photos/400?2">
+<img src="https://picsum.photos/400?3">
+<img src="https://picsum.photos/400?4">
+
+</div>
+
+<div class="cake3d">🎂</div>
+
+<div class="candles">🕯🕯🕯</div>
+
+<div class="gift" id="gift">🎁</div>
+
+<p style="max-width:450px;margin-top:15px">
+Distance doesn't change how special you are. Hope this little surprise makes you smile today.
+</p>
+
+</div>
+
+<!-- Punjabi Birthday Song (Hidden YouTube autoplay) -->
+
+<iframe class="music"
+src="https://www.youtube.com/embed/8F2s8ivKXNY?autoplay=1&loop=1&playlist=8F2s8ivKXNY">
+</iframe>
 
 <script>
 
-function next(id){
+/* Runaway button */
 
-document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+const laterBtn=document.getElementById("laterBtn")
+const surpriseBtn=document.getElementById("surpriseBtn")
 
-document.getElementById(id).classList.add("active");
+laterBtn.addEventListener("mouseover",()=>{
 
-}
+laterBtn.style.position="fixed"
+laterBtn.style.left=Math.random()*80+"vw"
+laterBtn.style.top=Math.random()*80+"vh"
 
+})
 
-let moves=0;
+/* Celebration */
 
-let board=document.getElementById("gameBoard");
+const celebration=document.getElementById("celebration")
 
-let emojis=["🎂","🎈","🎁","🍰","🎉","💖"];
+surpriseBtn.onclick=()=>{
 
-let cards=[...emojis,...emojis];
+document.getElementById("main").style.display="none"
+celebration.style.display="flex"
 
-cards.sort(()=>0.5-Math.random());
-
-cards.forEach(e=>{
-
-let span=document.createElement("span");
-
-span.textContent="❓ ";
-
-span.onclick=function(){
-
-span.textContent=e+" ";
-
-moves++;
-
-document.getElementById("moves").innerText="Moves: "+moves;
+startFireworks()
 
 }
 
-board.appendChild(span);
+/* Slideshow */
 
-});
+let slides=document.querySelectorAll(".slideshow img")
+let index=0
 
+setInterval(()=>{
 
-function playSong(){
+slides[index].classList.remove("active")
 
-let music=document.getElementById("music");
+index=(index+1)%slides.length
 
-if(music.paused) music.play();
-else music.pause();
+slides[index].classList.add("active")
+
+},2500)
+
+/* Fireworks */
+
+function startFireworks(){
+
+setInterval(()=>{
+
+for(let i=0;i<40;i++){
+
+let f=document.createElement("div")
+f.className="firework"
+
+let x=(Math.random()-0.5)*300+"px"
+let y=(Math.random()-0.5)*300+"px"
+
+f.style.setProperty("--x",x)
+f.style.setProperty("--y",y)
+
+f.style.left=Math.random()*100+"vw"
+f.style.top=Math.random()*60+"vh"
+
+f.style.background=`hsl(${Math.random()*360},80%,60%)`
+
+document.body.appendChild(f)
+
+setTimeout(()=>f.remove(),1500)
+
+}
+
+},1200)
+
+}
+
+/* Gift box open */
+
+document.getElementById("gift").onclick=function(){
+
+this.classList.toggle("open")
 
 }
 
 </script>
 
 </body>
-  </html>
+</html>
