@@ -47,9 +47,33 @@ max-width:450px;
 box-shadow:0 10px 25px rgba(0,0,0,0.2);
 }
 
-img{
-width:180px;
-margin-bottom:20px;
+.gallery img{
+width:140px;
+border-radius:12px;
+margin:10px;
+}
+
+.music{
+position:fixed;
+top:20px;
+right:20px;
+background:white;
+color:black;
+border-radius:50%;
+padding:12px;
+cursor:pointer;
+}
+
+.balloon{
+position:fixed;
+bottom:-100px;
+font-size:40px;
+animation:float 10s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-120vh)}
 }
 
 </style>
@@ -57,10 +81,18 @@ margin-bottom:20px;
 
 <body>
 
-<!-- PAGE 1 -->
-<div class="page active" id="p1">
+<div class="music" onclick="toggleMusic()">🎵</div>
 
-<img src="https://cdn-icons-png.flaticon.com/512/3468/3468376.png">
+<audio id="song" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6b5f8c70f1.mp3">
+</audio>
+
+<div class="balloon" style="left:10%">🎈</div>
+<div class="balloon" style="left:30%">🎈</div>
+<div class="balloon" style="left:60%">🎈</div>
+<div class="balloon" style="left:80%">🎈</div>
+
+<div class="page active" id="p1">
 
 <h2>Something Special</h2>
 <p>is being prepared for you…</p>
@@ -69,10 +101,7 @@ margin-bottom:20px;
 
 </div>
 
-<!-- PAGE 2 -->
 <div class="page" id="p2">
-
-<img src="https://cdn-icons-png.flaticon.com/512/3159/3159066.png">
 
 <h1>Happy Birthday Didi 🎂</h1>
 
@@ -82,7 +111,6 @@ margin-bottom:20px;
 
 </div>
 
-<!-- PAGE 3 -->
 <div class="page" id="p3">
 
 <div class="card">
@@ -90,39 +118,15 @@ margin-bottom:20px;
 <h2>A Birthday Wish 💌</h2>
 
 <p>
-Hey didi ❤️  
-Even though we live far apart, you mean more to me than words can say.
+Even though we live far apart,
+you mean more to me than words can say.
 </p>
 
 <p>
-You are not just my sister —  
-you are someone truly special in my life.
-</p>
-
-<p>
-Happy Birthday 🎂  
+Happy Birthday Didi 🎂  
 Always your brother  
 <b>Deep</b>
 </p>
-
-</div>
-
-<button onclick="next()">Keep Going ✨</button>
-
-</div>
-
-<!-- PAGE 4 -->
-<div class="page" id="p4">
-
-<img src="https://cdn-icons-png.flaticon.com/512/744/744922.png">
-
-<h2>Birthday Moments 🎉</h2>
-
-<div class="card">
-
-<p>🎂 Birthday Vibes</p>
-<p>🎈 Celebrating You</p>
-<p>🥳 Happy Birthday</p>
 
 </div>
 
@@ -130,7 +134,22 @@ Always your brother
 
 </div>
 
-<!-- FINAL PAGE -->
+<div class="page" id="p4">
+
+<h2>Photo Memories 📸</h2>
+
+<div class="gallery">
+
+<img src="https://picsum.photos/200?1">
+<img src="https://picsum.photos/200?2">
+<img src="https://picsum.photos/200?3">
+
+</div>
+
+<button onclick="next()">Next ✨</button>
+
+</div>
+
 <div class="page" id="p5">
 
 <div class="card">
@@ -142,30 +161,20 @@ Happy Birthday didi! 🎂🎉✨
 </p>
 
 <p>
-Even though we’re far away from each other, you’ll always be my only sister. 🫶🏻😘💖🤗  
-We may be born from different mothers, but for me you’ve never been “another mother’s sister” — you are my real didi in every way that truly matters. 🧿🥰❤️
+Even though we’re far away from each other, you’ll always be my only sister.
 </p>
 
 <p>
-I miss you a lot and I’m really grateful to have you in my life. 🌍💫  
-Our bond is stronger than distance, and nothing can ever change that. 💞🤍
+Our bond is stronger than distance.
 </p>
 
 <p>
-I pray this year brings you happiness, success, peace, and everything your heart wishes for. 🙏🎁
-</p>
-
-<p>
-Enjoy your special day and remember your little brother always loves you and is cheering for you. 🫂💗🌟
-</p>
-
-<p>
-🥳 Happy Birthday once again, didi! 🎊🎈
+Happy Birthday once again, didi! 🥳🎊🎈
 </p>
 
 </div>
 
-<button onclick="restart()">See Again ✨</button>
+<button onclick="confetti()">Celebrate 🎆</button>
 
 </div>
 
@@ -174,18 +183,39 @@ Enjoy your special day and remember your little brother always loves you and is 
 let page=1
 
 function next(){
-
 document.getElementById("p"+page).classList.remove("active")
-
 page++
-
 document.getElementById("p"+page).classList.add("active")
+}
+
+function toggleMusic(){
+
+let music=document.getElementById("song")
+
+if(music.paused){
+music.play()
+}else{
+music.pause()
+}
 
 }
 
-function restart(){
+function confetti(){
 
-location.reload()
+for(let i=0;i<100;i++){
+
+let c=document.createElement("div")
+
+c.innerHTML="🎉"
+
+c.style.position="fixed"
+c.style.left=Math.random()*100+"%"
+c.style.top=Math.random()*100+"%"
+c.style.fontSize="30px"
+
+document.body.appendChild(c)
+
+}
 
 }
 
