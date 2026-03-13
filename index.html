@@ -9,13 +9,13 @@
 body{
 margin:0;
 font-family:Arial;
-background:#f7ecff;
+background:linear-gradient(135deg,#fbc2eb,#a18cd1);
 overflow:hidden;
+color:white;
 }
 
 .page{
 height:100vh;
-width:100%;
 display:none;
 flex-direction:column;
 justify-content:center;
@@ -32,7 +32,7 @@ button{
 padding:14px 28px;
 border:none;
 border-radius:25px;
-background:linear-gradient(45deg,#a855f7,#ec4899);
+background:#ff4da6;
 color:white;
 font-size:16px;
 margin-top:25px;
@@ -40,18 +40,16 @@ margin-top:25px;
 
 .card{
 background:white;
+color:#333;
 padding:25px;
 border-radius:18px;
-max-width:420px;
-box-shadow:0 10px 25px rgba(0,0,0,0.15);
+max-width:450px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
 }
 
-.song{
-background:white;
-padding:15px;
-border-radius:12px;
-margin:10px;
-width:260px;
+img{
+width:180px;
+margin-bottom:20px;
 }
 
 </style>
@@ -59,7 +57,10 @@ width:260px;
 
 <body>
 
+<!-- PAGE 1 -->
 <div class="page active" id="p1">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3468/3468376.png">
 
 <h2>Something Special</h2>
 <p>is being prepared for you…</p>
@@ -68,7 +69,10 @@ width:260px;
 
 </div>
 
+<!-- PAGE 2 -->
 <div class="page" id="p2">
+
+<img src="https://cdn-icons-png.flaticon.com/512/3159/3159066.png">
 
 <h1>Happy Birthday Didi 🎂</h1>
 
@@ -78,15 +82,21 @@ width:260px;
 
 </div>
 
+<!-- PAGE 3 -->
 <div class="page" id="p3">
 
 <div class="card">
 
-<h2>A Birthday Wish For You</h2>
+<h2>A Birthday Wish 💌</h2>
 
 <p>
 Hey didi ❤️  
 Even though we live far apart, you mean more to me than words can say.
+</p>
+
+<p>
+You are not just my sister —  
+you are someone truly special in my life.
 </p>
 
 <p>
@@ -101,59 +111,59 @@ Always your brother
 
 </div>
 
+<!-- PAGE 4 -->
 <div class="page" id="p4">
 
-<h2>Songs That Feel Like Celebration</h2>
+<img src="https://cdn-icons-png.flaticon.com/512/744/744922.png">
 
-<div class="song">▶ Song 1</div>
-<div class="song">▶ Song 2</div>
-<div class="song">▶ Song 3</div>
+<h2>Birthday Moments 🎉</h2>
+
+<div class="card">
+
+<p>🎂 Birthday Vibes</p>
+<p>🎈 Celebrating You</p>
+<p>🥳 Happy Birthday</p>
+
+</div>
 
 <button onclick="next()">Next ✨</button>
 
 </div>
 
+<!-- FINAL PAGE -->
 <div class="page" id="p5">
 
-<h2>Why You Matter</h2>
-
-<div class="card">
-💜 Genuine Heart  
-<br><br>
-🌸 Calm Presence  
-<br><br>
-🤍 Kind Nature  
-</div>
-
-<button onclick="next()">Next ✨</button>
-
-</div>
-
-<div class="page" id="p6">
-
 <div class="card">
 
-<h2>One Last Birthday Thought</h2>
+<h2>💜 Sent With Love 💜</h2>
 
 <p>
-I wanted you to feel celebrated today.
+Happy Birthday didi! 🎂🎉✨
 </p>
 
 <p>
-Happy Birthday Didi 🎂
+Even though we’re far away from each other, you’ll always be my only sister. 🫶🏻😘💖🤗  
+We may be born from different mothers, but for me you’ve never been “another mother’s sister” — you are my real didi in every way that truly matters. 🧿🥰❤️
+</p>
+
+<p>
+I miss you a lot and I’m really grateful to have you in my life. 🌍💫  
+Our bond is stronger than distance, and nothing can ever change that. 💞🤍
+</p>
+
+<p>
+I pray this year brings you happiness, success, peace, and everything your heart wishes for. 🙏🎁
+</p>
+
+<p>
+Enjoy your special day and remember your little brother always loves you and is cheering for you. 🫂💗🌟
+</p>
+
+<p>
+🥳 Happy Birthday once again, didi! 🎊🎈
 </p>
 
 </div>
-
-<button onclick="next()">Seal It 💌</button>
-
-</div>
-
-<div class="page" id="p7">
-
-<h1>Sent With Love 💜</h1>
-
-<p>Just for you Didi</p>
 
 <button onclick="restart()">See Again ✨</button>
 
